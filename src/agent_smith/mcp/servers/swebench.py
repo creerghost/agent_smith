@@ -1,3 +1,5 @@
+import argparse
+
 from agent_smith.docker.interfaces import ContainerRuntime
 
 
@@ -33,3 +35,14 @@ class SWEBenchServer:
 
     def run_command(self, command: str, workdir: str = "/testbed") -> str:
         pass
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="mcp_tools_swebench")
+    parser.add_argument(
+        "--transport", choices=["stdio", "streamable-http"], default="stdio"
+    )
+    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--port", type=int, default=8001)
+    parser.parse_args(argv)
+    return 0

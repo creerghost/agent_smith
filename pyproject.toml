@@ -15,6 +15,7 @@ dependencies = [
     "python-dotenv>=1.0",
 ]
 
+# Generates .venv/bin/sandbox so `uv run sandbox` works without `python -m`
 [project.scripts]
 sandbox = "agent_smith.sandbox.cli:main"
 
